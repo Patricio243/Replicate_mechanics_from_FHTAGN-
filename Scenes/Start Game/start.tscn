@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://58l0cs7ru7xk"]
+
+[ext_resource type="Script" uid="uid://i24wpkkmnmv3" path="res://Scenes/Start Game/start.gd" id="1_v86o1"]
+
+[node name="Start" type="Control" unique_id=1360419876]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v86o1")
+
+[node name="Label" type="Label" parent="." unique_id=770230030]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.5
+offset_top = -127.0
+offset_right = 110.5
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "FHTAGN -"
+
+[node name="Start" type="Button" parent="." unique_id=170532493]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -21.0
+offset_right = 32.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Start"
+
+[node name="Quit" type="Button" parent="." unique_id=928871104]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = 51.0
+offset_right = 21.0
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Quit"
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

@@ -1,0 +1,33 @@
+[gd_resource type="SkeletonModification2DCCDIK" format=3 uid="uid://dq8mia7gjaldc"]
+
+[resource]
+target_nodepath = NodePath("Target/R Hand")
+tip_nodepath = NodePath("Hips/Chest/R Sholder/R Elbow/R Hand/R Finger")
+ccdik_data_chain_length = 3
+joint_data/0/bone_index = 4
+joint_data/0/bone2d_node = NodePath("Hips/Chest/R Sholder")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = -39.999996
+joint_data/0/constraint_angle_max = 159.99998
+joint_data/0/constraint_angle_invert = true
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 5
+joint_data/1/bone2d_node = NodePath("Hips/Chest/R Sholder/R Elbow")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = 90.0
+joint_data/1/constraint_angle_max = 279.99997
+joint_data/1/constraint_angle_invert = true
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = true
+joint_data/2/bone_index = 6
+joint_data/2/bone2d_node = NodePath("Hips/Chest/R Sholder/R Elbow/R Hand")
+joint_data/2/rotate_from_joint = false
+joint_data/2/enable_constraint = true
+joint_data/2/constraint_angle_min = 30.0
+joint_data/2/constraint_angle_max = 149.99998
+joint_data/2/constraint_angle_invert = false
+joint_data/2/constraint_in_localspace = true
+joint_data/2/editor_draw_gizmo = true

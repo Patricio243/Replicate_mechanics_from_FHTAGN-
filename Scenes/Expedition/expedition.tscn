@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://blf7jb0ibjt1q"]
+
+[ext_resource type="Script" uid="uid://8bg1vro0ui3e" path="res://Scenes/Expedition/expedition.gd" id="1_7t453"]
+[ext_resource type="Texture2D" uid="uid://fg6orhwn26mt" path="res://icon.svg" id="1_x8ko8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7t453"]
+radius = 14.035668
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7d3r5"]
+size = Vector2(134, 134)
+
+[node name="Expedition" type="CharacterBody2D" unique_id=999950073 groups=["Expedition"]]
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_7t453")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=869238330]
+texture = ExtResource("1_x8ko8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1118403621]
+shape = SubResource("CircleShape2D_7t453")
+
+[node name="StopArea" type="Area2D" parent="." unique_id=1765437149]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StopArea" unique_id=1011489208]
+shape = SubResource("RectangleShape2D_7d3r5")
+debug_color = Color(0.8403147, 0.30675772, 0.59482366, 0.41960785)
+
+[connection signal="area_entered" from="StopArea" to="." method="_on_stop_arrived_area_entered"]
+[connection signal="mouse_entered" from="StopArea" to="." method="_on_stop_area_mouse_entered"]
+[connection signal="mouse_exited" from="StopArea" to="." method="_on_stop_area_mouse_exited"]

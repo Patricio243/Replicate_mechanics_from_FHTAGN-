@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://11ebh7itb15c"]
+
+[node name="Game Over" type="Node2D" unique_id=1970245768]
+
+[node name="Label" type="Label" parent="." unique_id=2109458547]
+offset_left = 408.0
+offset_top = 187.0
+offset_right = 615.0
+offset_bottom = 254.0
+theme_override_font_sizes/font_size = 48
+text = "You lose!"
+
+[node name="Button" type="Button" parent="." unique_id=467218244]
+offset_left = 501.0
+offset_top = 299.0
+offset_right = 553.0
+offset_bottom = 330.0
+text = "Again"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button2" type="Button" parent="." unique_id=1017378030]
+offset_left = 513.0
+offset_top = 387.0
+offset_right = 555.0
+offset_bottom = 418.0
+text = "Quit"
+metadata/_edit_use_anchors_ = true

@@ -1,0 +1,201 @@
+[gd_scene format=3 uid="uid://csntp10aelnlr"]
+
+[ext_resource type="PackedScene" uid="uid://bw45clqksv53r" path="res://Scenes/SeaMonster/IK/ruka_ik.tscn" id="1_4e4y2"]
+[ext_resource type="Script" uid="uid://cb5s2qhnkily1" path="res://Scenes/SeaMonster/States/state_base.gd" id="7_xlvfx"]
+[ext_resource type="PackedScene" uid="uid://xg85v2vy8ly8" path="res://Scenes/SeaMonster/builds/interaction_part.tscn" id="8_hryqi"]
+[ext_resource type="Texture2D" uid="uid://fg6orhwn26mt" path="res://icon.svg" id="9_imbg2"]
+[ext_resource type="Script" uid="uid://ds5fxrire0lxx" path="res://Scenes/ExpeditionManager/expedition_manager.gd" id="10_imbg2"]
+[ext_resource type="Script" uid="uid://bbbuaidm7y582" path="res://Scenes/Main/ui_manager.gd" id="11_hfg1r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y3v7k"]
+size = Vector2(126.666504, 126.666504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hryqi"]
+size = Vector2(126.666504, 126.666504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_imbg2"]
+size = Vector2(126.666504, 126.666504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hfg1r"]
+size = Vector2(126.666504, 126.666504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4e4y2"]
+size = Vector2(126.666504, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6t3k2"]
+size = Vector2(126.666504, 126.666504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vk4q2"]
+size = Vector2(203.33325, 89.99997)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wliom"]
+size = Vector2(133.33301, 60.000122)
+
+[node name="Main" type="Node2D" unique_id=782642856]
+
+[node name="Ruka IK" parent="." unique_id=82899970 instance=ExtResource("1_4e4y2")]
+position = Vector2(654, 326)
+scale = Vector2(0.3, 0.3)
+
+[node name="IDLE" type="Node2D" parent="Ruka IK" unique_id=1884029107]
+visible = false
+script = ExtResource("7_xlvfx")
+
+[node name="R_HAND" parent="Ruka IK/IDLE" unique_id=500063567 instance=ExtResource("8_hryqi")]
+position = Vector2(-310, 50)
+
+[node name="Simbol" parent="Ruka IK/IDLE/R_HAND" index="0" unique_id=1600001042]
+texture = ExtResource("9_imbg2")
+
+[node name="CollisionShape2D" parent="Ruka IK/IDLE/R_HAND" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_y3v7k")
+
+[node name="L_HAND" parent="Ruka IK/IDLE" unique_id=2144628690 instance=ExtResource("8_hryqi")]
+position = Vector2(280, 40)
+
+[node name="Simbol" parent="Ruka IK/IDLE/L_HAND" index="0" unique_id=1600001042]
+texture = ExtResource("9_imbg2")
+
+[node name="CollisionShape2D" parent="Ruka IK/IDLE/L_HAND" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_hryqi")
+
+[node name="HANDS" type="Node2D" parent="Ruka IK" unique_id=513398917]
+visible = false
+script = ExtResource("7_xlvfx")
+metadata/_custom_type_script = "uid://cb5s2qhnkily1"
+
+[node name="R_KNEE" parent="Ruka IK/HANDS" unique_id=161808034 instance=ExtResource("8_hryqi")]
+position = Vector2(-83.333496, 463.33325)
+
+[node name="Simbol" parent="Ruka IK/HANDS/R_KNEE" index="0" unique_id=1600001042]
+texture = ExtResource("9_imbg2")
+
+[node name="CollisionShape2D" parent="Ruka IK/HANDS/R_KNEE" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_imbg2")
+
+[node name="L_KNEE" parent="Ruka IK/HANDS" unique_id=76032793 instance=ExtResource("8_hryqi")]
+position = Vector2(100, 456.66663)
+
+[node name="Simbol" parent="Ruka IK/HANDS/L_KNEE" index="0" unique_id=1600001042]
+texture = ExtResource("9_imbg2")
+
+[node name="CollisionShape2D" parent="Ruka IK/HANDS/L_KNEE" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_hfg1r")
+
+[node name="KNEES" type="Node2D" parent="Ruka IK" unique_id=796982181]
+visible = false
+script = ExtResource("7_xlvfx")
+metadata/_custom_type_script = "uid://cb5s2qhnkily1"
+
+[node name="R_FEET" parent="Ruka IK/KNEES" unique_id=432995428 instance=ExtResource("8_hryqi")]
+position = Vector2(-240.00008, 836.6667)
+
+[node name="Simbol" parent="Ruka IK/KNEES/R_FEET" index="0" unique_id=1600001042]
+texture = ExtResource("9_imbg2")
+
+[node name="CollisionShape2D" parent="Ruka IK/KNEES/R_FEET" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_4e4y2")
+
+[node name="L_FEET" parent="Ruka IK/KNEES" unique_id=1115401841 instance=ExtResource("8_hryqi")]
+position = Vector2(276.66666, 850)
+
+[node name="Simbol" parent="Ruka IK/KNEES/L_FEET" index="0" unique_id=1600001042]
+texture = ExtResource("9_imbg2")
+
+[node name="CollisionShape2D" parent="Ruka IK/KNEES/L_FEET" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_6t3k2")
+
+[node name="FEET" type="Node2D" parent="Ruka IK" unique_id=1505634031]
+visible = false
+script = ExtResource("7_xlvfx")
+metadata/_custom_type_script = "uid://cb5s2qhnkily1"
+
+[node name="EYES" parent="Ruka IK/FEET" unique_id=128076143 instance=ExtResource("8_hryqi")]
+position = Vector2(-33.333496, -673.33325)
+
+[node name="Simbol" parent="Ruka IK/FEET/EYES" index="0" unique_id=1600001042]
+position = Vector2(38, 18.666641)
+scale = Vector2(1.59375, 0.70833373)
+texture = ExtResource("9_imbg2")
+
+[node name="CollisionShape2D" parent="Ruka IK/FEET/EYES" index="1" unique_id=621685143]
+position = Vector2(38.33374, 18.333252)
+shape = SubResource("RectangleShape2D_vk4q2")
+
+[node name="EYES" type="Node2D" parent="Ruka IK" unique_id=433710437]
+visible = false
+script = ExtResource("7_xlvfx")
+
+[node name="MOUTH" parent="Ruka IK/EYES" unique_id=520409874 instance=ExtResource("8_hryqi")]
+position = Vector2(3.333252, -556.66675)
+
+[node name="Simbol" parent="Ruka IK/EYES/MOUTH" index="0" unique_id=1600001042]
+scale = Vector2(1.0416641, 0.46875095)
+texture = ExtResource("9_imbg2")
+
+[node name="CollisionShape2D" parent="Ruka IK/EYES/MOUTH" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_wliom")
+
+[node name="ExpeditionManager" type="Node2D" parent="." unique_id=629497997]
+script = ExtResource("10_imbg2")
+
+[node name="UIManager" type="CanvasLayer" parent="." unique_id=565973561]
+script = ExtResource("11_hfg1r")
+
+[node name="ProgressBar" type="ProgressBar" parent="UIManager" unique_id=796231935]
+offset_left = 45.0
+offset_top = 44.0
+offset_right = 368.0
+offset_bottom = 71.0
+value = 100.0
+
+[node name="SleepyTimer" type="Timer" parent="UIManager/ProgressBar" unique_id=955071912]
+autostart = true
+
+[node name="Label" type="Label" parent="UIManager" unique_id=234031289]
+offset_left = 61.0
+offset_top = 12.0
+offset_right = 112.0
+offset_bottom = 35.0
+text = "Sleepy"
+
+[node name="Label2" type="Label" parent="UIManager" unique_id=1654573545]
+offset_left = 52.0
+offset_top = 90.0
+offset_right = 142.0
+offset_bottom = 113.0
+text = "Expeditions:"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UIManager" unique_id=180724565]
+modulate = Color(0.14901961, 1, 0.11372549, 1)
+offset_left = 57.0
+offset_top = 124.0
+offset_right = 449.0
+offset_bottom = 252.0
+
+[node name="TextureRect" type="TextureRect" parent="UIManager/HBoxContainer" unique_id=915713979]
+layout_mode = 2
+texture = ExtResource("9_imbg2")
+
+[node name="TextureRect2" type="TextureRect" parent="UIManager/HBoxContainer" unique_id=445589135]
+layout_mode = 2
+texture = ExtResource("9_imbg2")
+
+[node name="TextureRect3" type="TextureRect" parent="UIManager/HBoxContainer" unique_id=828025573]
+layout_mode = 2
+texture = ExtResource("9_imbg2")
+
+[node name="Spawn" type="Marker2D" parent="." unique_id=501518512]
+position = Vector2(12, 307)
+
+[connection signal="value_changed" from="UIManager/ProgressBar" to="UIManager" method="_on_progress_bar_value_changed"]
+[connection signal="timeout" from="UIManager/ProgressBar/SleepyTimer" to="UIManager" method="_on_sleepy_timer_timeout"]
+
+[editable path="Ruka IK/IDLE/R_HAND"]
+[editable path="Ruka IK/IDLE/L_HAND"]
+[editable path="Ruka IK/HANDS/R_KNEE"]
+[editable path="Ruka IK/HANDS/L_KNEE"]
+[editable path="Ruka IK/KNEES/R_FEET"]
+[editable path="Ruka IK/KNEES/L_FEET"]
+[editable path="Ruka IK/FEET/EYES"]
+[editable path="Ruka IK/EYES/MOUTH"]

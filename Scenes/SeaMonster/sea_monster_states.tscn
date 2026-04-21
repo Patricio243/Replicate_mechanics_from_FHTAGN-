@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://caj3eigw1il0p"]
+
+[ext_resource type="Texture2D" uid="uid://l7g0ntaomqns" path="res://Assets/Ruka (5).png" id="1_86syc"]
+[ext_resource type="Texture2D" uid="uid://de3qh21u8e2ho" path="res://Assets/Ruka (4).png" id="2_ye115"]
+[ext_resource type="Texture2D" uid="uid://b62tytqgyubxd" path="res://Assets/Ruka (2).png" id="3_c74jg"]
+[ext_resource type="Texture2D" uid="uid://u6a21ikekqab" path="res://Assets/Ruka (1).png" id="4_tb8nc"]
+[ext_resource type="Texture2D" uid="uid://cqgisw8jtran2" path="res://Assets/Ruka (3).png" id="5_0k57o"]
+[ext_resource type="Script" uid="uid://cura202bu4rnv" path="res://Scenes/SeaMonster/sea_monster.gd" id="6_0fs32"]
+[ext_resource type="Script" uid="uid://cb5s2qhnkily1" path="res://Scenes/SeaMonster/States/state_base.gd" id="7_fdkwn"]
+[ext_resource type="PackedScene" uid="uid://xg85v2vy8ly8" path="res://Scenes/SeaMonster/builds/interaction_part.tscn" id="8_nymht"]
+[ext_resource type="Texture2D" uid="uid://fg6orhwn26mt" path="res://icon.svg" id="9_yt455"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_amr5s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_86syc")
+}],
+"loop": true,
+"name": &"EYES",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ye115")
+}],
+"loop": true,
+"name": &"FEET",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_c74jg")
+}],
+"loop": true,
+"name": &"HANDS",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_tb8nc")
+}],
+"loop": true,
+"name": &"IDLE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_0k57o")
+}],
+"loop": true,
+"name": &"KNEES",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hfg1r"]
+size = Vector2(126.666504, 126.666504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4e4y2"]
+size = Vector2(126.666504, 126.666504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6t3k2"]
+size = Vector2(126.666504, 126.666504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vk4q2"]
+size = Vector2(126.666504, 126.666504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wliom"]
+size = Vector2(126.666504, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ok46"]
+size = Vector2(126.666504, 126.666504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hryqi"]
+size = Vector2(203.33325, 89.99997)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_imbg2"]
+size = Vector2(133.33301, 60.000122)
+
+[node name="SeaMonster" type="AnimatedSprite2D" unique_id=1894438474]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_amr5s")
+animation = &"IDLE"
+autoplay = "IDLE"
+script = ExtResource("6_0fs32")
+
+[node name="IDLE" type="Node2D" parent="." unique_id=1558408639]
+visible = false
+script = ExtResource("7_fdkwn")
+
+[node name="R_HAND" parent="IDLE" unique_id=500063567 instance=ExtResource("8_nymht")]
+position = Vector2(-310, 50)
+
+[node name="Simbol" parent="IDLE/R_HAND" index="0" unique_id=1600001042]
+texture = ExtResource("9_yt455")
+
+[node name="CollisionShape2D" parent="IDLE/R_HAND" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_hfg1r")
+
+[node name="L_HAND" parent="IDLE" unique_id=2141884289 instance=ExtResource("8_nymht")]
+position = Vector2(280, 40)
+
+[node name="Simbol" parent="IDLE/L_HAND" index="0" unique_id=1600001042]
+texture = ExtResource("9_yt455")
+
+[node name="CollisionShape2D" parent="IDLE/L_HAND" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_4e4y2")
+
+[node name="HANDS" type="Node2D" parent="." unique_id=1660625028]
+visible = false
+script = ExtResource("7_fdkwn")
+metadata/_custom_type_script = "uid://cb5s2qhnkily1"
+
+[node name="R_KNEE" parent="HANDS" unique_id=260980041 instance=ExtResource("8_nymht")]
+position = Vector2(-83.333496, 463.33325)
+
+[node name="Simbol" parent="HANDS/R_KNEE" index="0" unique_id=1600001042]
+texture = ExtResource("9_yt455")
+
+[node name="CollisionShape2D" parent="HANDS/R_KNEE" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_6t3k2")
+
+[node name="L_KNEE" parent="HANDS" unique_id=2096130444 instance=ExtResource("8_nymht")]
+position = Vector2(100, 456.66663)
+
+[node name="Simbol" parent="HANDS/L_KNEE" index="0" unique_id=1600001042]
+texture = ExtResource("9_yt455")
+
+[node name="CollisionShape2D" parent="HANDS/L_KNEE" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_vk4q2")
+
+[node name="KNEES" type="Node2D" parent="." unique_id=1115055176]
+visible = false
+script = ExtResource("7_fdkwn")
+metadata/_custom_type_script = "uid://cb5s2qhnkily1"
+
+[node name="R_FEET" parent="KNEES" unique_id=1023564154 instance=ExtResource("8_nymht")]
+position = Vector2(-240.00008, 836.6667)
+
+[node name="Simbol" parent="KNEES/R_FEET" index="0" unique_id=1600001042]
+texture = ExtResource("9_yt455")
+
+[node name="CollisionShape2D" parent="KNEES/R_FEET" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_wliom")
+
+[node name="L_FEET" parent="KNEES" unique_id=1366337855 instance=ExtResource("8_nymht")]
+position = Vector2(276.66666, 850)
+
+[node name="Simbol" parent="KNEES/L_FEET" index="0" unique_id=1600001042]
+texture = ExtResource("9_yt455")
+
+[node name="CollisionShape2D" parent="KNEES/L_FEET" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_2ok46")
+
+[node name="FEET" type="Node2D" parent="." unique_id=2047726488]
+visible = false
+script = ExtResource("7_fdkwn")
+metadata/_custom_type_script = "uid://cb5s2qhnkily1"
+
+[node name="EYES" parent="FEET" unique_id=1835519911 instance=ExtResource("8_nymht")]
+position = Vector2(-33.333496, -673.33325)
+
+[node name="Simbol" parent="FEET/EYES" index="0" unique_id=1600001042]
+position = Vector2(38, 18.666641)
+scale = Vector2(1.59375, 0.70833373)
+texture = ExtResource("9_yt455")
+
+[node name="CollisionShape2D" parent="FEET/EYES" index="1" unique_id=621685143]
+position = Vector2(38.33374, 18.333252)
+shape = SubResource("RectangleShape2D_hryqi")
+
+[node name="EYES" type="Node2D" parent="." unique_id=941061708]
+visible = false
+script = ExtResource("7_fdkwn")
+
+[node name="MOUTH" parent="EYES" unique_id=250734981 instance=ExtResource("8_nymht")]
+position = Vector2(3.333252, -556.66675)
+
+[node name="Simbol" parent="EYES/MOUTH" index="0" unique_id=1600001042]
+scale = Vector2(1.0416641, 0.46875095)
+texture = ExtResource("9_yt455")
+
+[node name="CollisionShape2D" parent="EYES/MOUTH" index="1" unique_id=621685143]
+shape = SubResource("RectangleShape2D_imbg2")
+
+[editable path="IDLE/R_HAND"]
+[editable path="IDLE/L_HAND"]
+[editable path="HANDS/R_KNEE"]
+[editable path="HANDS/L_KNEE"]
+[editable path="KNEES/R_FEET"]
+[editable path="KNEES/L_FEET"]
+[editable path="FEET/EYES"]
+[editable path="EYES/MOUTH"]
